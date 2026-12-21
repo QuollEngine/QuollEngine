@@ -17,11 +17,15 @@ private:
 public:
   static void setEnginePath(const Path &path);
 
+  static void setExecutablePath(const Path &path);
+
   static const Path getShadersPath();
 
   static const Path getFontsPath();
 
   static const Path getEnginePath();
+
+  static const Path getExecutablePath();
 
   static Logger &getLogger();
 
@@ -35,6 +39,7 @@ private:
 private:
   Path mAssetsPath;
   Path mEnginePath;
+  Path mExecutablePath;
 
   Logger mSystemLogger;
 

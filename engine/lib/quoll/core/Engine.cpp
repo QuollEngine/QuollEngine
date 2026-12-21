@@ -14,6 +14,12 @@ void Engine::setEnginePath(const Path &path) {
   engine.mAssetsPath = engine.mEnginePath / "assets";
 }
 
+void Engine::setExecutablePath(const Path &path) {
+  engine.mExecutablePath = path;
+}
+
+const Path Engine::getExecutablePath() { return engine.mExecutablePath; }
+
 const Path Engine::getShadersPath() { return engine.mAssetsPath / "shaders"; }
 
 const Path Engine::getFontsPath() { return engine.mAssetsPath / "fonts"; }

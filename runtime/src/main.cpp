@@ -4,20 +4,7 @@
 #include "quoll/yaml/Yaml.h"
 #include "runtime/Runtime.h"
 
-namespace {
-// Resolve the working directory to the location of the executable
-// so that assets are found regardless of the invocation directory
-void resolveWorkingDirectory() {
-#ifdef QUOLL_PLATFORM_LINUX
-  std::filesystem::current_path(
-      std::filesystem::canonical("/proc/self/exe").parent_path());
-#endif
-}
-} // namespace
-
 int main() {
-  resolveWorkingDirectory();
-
   auto gamePath = std::filesystem::current_path();
 
   quoll::Engine::setEnginePath(gamePath / "engine");

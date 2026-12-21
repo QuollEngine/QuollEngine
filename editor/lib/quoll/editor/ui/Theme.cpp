@@ -175,7 +175,7 @@ void addFonts() {
       io.Fonts->AddFontFromFileTTF(defaultFontPath.string().c_str(), FontSize);
 
   const Path boldFontPath =
-      std::filesystem::current_path() / "assets" / "fonts" / "Roboto-Bold.ttf";
+      Engine::getExecutablePath() / "assets" / "fonts" / "Roboto-Bold.ttf";
   Fonts.at(1) =
       io.Fonts->AddFontFromFileTTF(boldFontPath.string().c_str(), FontSize);
 
@@ -187,8 +187,9 @@ void addFonts() {
 
     static constexpr std::array<ImWchar, 3> IconRanges{0xe005, 0xf8ff, 0};
 
-    const Path iconFontPath = std::filesystem::current_path() / "assets" /
-                              "fonts" / "FontAwesome-Solid.ttf";
+    const Path iconFontPath =
+        Engine::getExecutablePath() / "assets" / "fonts" /
+        "FontAwesome-Solid.ttf";
     io.Fonts->AddFontFromFileTTF(iconFontPath.string().c_str(), FontSize,
                                  &config, IconRanges.data());
   }

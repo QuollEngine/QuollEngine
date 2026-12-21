@@ -100,7 +100,7 @@ void EditorWindow::start(const Project &rawProject) {
   MainLoop mainLoop(mWindow, fpsCounter);
 
   IconRegistry::loadIcons(renderStorage,
-                          std::filesystem::current_path() / "assets" / "icons");
+                          Engine::getExecutablePath() / "assets" / "icons");
 
   SceneRenderer sceneRenderer(assetManager.getAssetRegistry(), renderStorage,
                               rendererAssetRegistry);

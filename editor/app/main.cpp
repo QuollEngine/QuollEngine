@@ -4,13 +4,30 @@
 #include "quoll/editor/windows/EditorWindow.h"
 #include "quoll/editor/windows/ProjectSelectorWindow.h"
 
+#if defined(QUOLL_PLATFORM_WINDOWS)
+#include <windows.h>
+#elif defined(QUOLL_PLATFORM_MACOS)
+#include <mach-o/dyld.h>
+#endif
+
+#include <array>
+
 namespace {
-// Resolve the working directory to the location of the executable
-// so that assets are found regardless of the invocation directory
-void resolveWorkingDirectory() {
-#ifdef QUOLL_PLATFORM_LINUX
-  std::filesystem::current_path(
-      std::filesystem::canonical("/proc/self/exe").parent_path());
+// Returns the directory containing the executable so that
+// assets are found regardless of the invocation directory
+quoll::Path getExecutableDirectory() {
+#if defined(QUOLL_PLATFORM_LINUX)
+  return std::filesystem::canonical("/proc/self/exe").parent_path();
+#elif defined(QUOLL_PLATFORM_WINDOWS)
+  std::array<wchar_t, MAX_PATH> buffer{};
+  GetModuleFileNameW(nullptr, buffer.data(), MAX_PATH);
+  return std::filesystem::path(buffer.data()).parent_path();
+#elif defined(QUOLL_PLATFORM_MACOS)
+  uint32_t size = 0;
+  _NSGetExecutablePath(nullptr, &size);
+  std::vector<char> buffer(size);
+  _NSGetExecutablePath(buffer.data(), &size);
+  return std::filesystem::canonical(buffer.data()).parent_path();
 #endif
 }
 } // namespace
@@ -19,9 +36,9 @@ int main() {
   static constexpr u32 InitialWidth = 1024;
   static constexpr u32 InitialHeight = 768;
 
-  resolveWorkingDirectory();
-
-  quoll::Engine::setEnginePath(std::filesystem::current_path() / "engine");
+  const auto executableDirectory = getExecutableDirectory();
+  quoll::Engine::setExecutablePath(executableDirectory);
+  quoll::Engine::setEnginePath(executableDirectory / "engine");
 
   quoll::InputDeviceManager deviceManager;
   quoll::Window window("Quoll Engine", InitialWidth, InitialHeight,

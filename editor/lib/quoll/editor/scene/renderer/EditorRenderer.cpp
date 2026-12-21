@@ -24,8 +24,7 @@ EditorRenderer::EditorRenderer(AssetRegistry &assetRegistry,
 
   createCollidableShapes();
 
-  const auto shadersPath =
-      std::filesystem::current_path() / "assets" / "shaders";
+  const auto shadersPath = Engine::getExecutablePath() / "assets" / "shaders";
 
   mRenderStorage.createShader("editor-grid.vert",
                               {shadersPath / "editor-grid.vert.spv"});
