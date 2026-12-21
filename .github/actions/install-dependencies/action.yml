@@ -24,7 +24,7 @@ runs:
       shell: pwsh
       run: |
         sudo apt-get update -qq
-        sudo apt-get install -y -qq libxinerama-dev libxcursor-dev xorg-dev libglu1-mesa-dev mono-complete
+        sudo apt-get install -y -qq libxinerama-dev libxcursor-dev xorg-dev libglu1-mesa-dev libwayland-dev wayland-protocols libxkbcommon-dev libdecor-0-dev mono-complete
 
     - uses: ./.github/actions/setup-vcpkg
     - name: Check vcpkg version

@@ -10,7 +10,8 @@
     },
     {
       "name": "glfw3",
-      "default-features": false
+      "default-features": false,
+      "features": ["wayland"]
     },
     {
       "name": "imgui",

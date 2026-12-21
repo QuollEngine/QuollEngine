@@ -58,8 +58,9 @@ void VulkanRenderBackend::createInstance(StringView applicationName,
   QuollAssert(result == VK_SUCCESS, "Cannot initialize Vulkan loader");
 
   std::vector<const char *> extensions;
-  extensions.resize(vulkanWindowExtensions.size());
-  std::transform(vulkanWindowExtensions.begin(), vulkanWindowExtensions.end(),
+  const auto windowExtensions = getWindowVulkanInstanceExtensions();
+  extensions.resize(windowExtensions.size());
+  std::transform(windowExtensions.begin(), windowExtensions.end(),
                  extensions.begin(),
                  [](const String &ext) { return ext.c_str(); });
 

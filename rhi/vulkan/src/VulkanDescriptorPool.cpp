@@ -33,7 +33,7 @@ void VulkanDescriptorPool::createDescriptorPool() {
 
   static constexpr u32 MaxImageSamplers = MaxTextureDescriptors * NumSamplers;
 
-  std::array<VkDescriptorPoolSize, 4> poolSizes{
+  std::array<VkDescriptorPoolSize, 7> poolSizes{
       VkDescriptorPoolSize{VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER,
                            NumUniformBuffers},
       VkDescriptorPoolSize{VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER_DYNAMIC,
@@ -41,6 +41,11 @@ void VulkanDescriptorPool::createDescriptorPool() {
       VkDescriptorPoolSize{VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,
                            NumStorageBuffers},
       VkDescriptorPoolSize{VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER,
+                           MaxImageSamplers},
+      VkDescriptorPoolSize{VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE,
+                           MaxImageSamplers},
+      VkDescriptorPoolSize{VK_DESCRIPTOR_TYPE_SAMPLER, MaxImageSamplers},
+      VkDescriptorPoolSize{VK_DESCRIPTOR_TYPE_STORAGE_IMAGE,
                            MaxImageSamplers}};
 
   VkDescriptorPoolCreateInfo descriptorPoolInfo{};
@@ -58,7 +63,9 @@ void VulkanDescriptorPool::createDescriptorPool() {
   LOG_DEBUG_VK("Descriptor pool created. Samplers: "
                    << MaxImageSamplers << "; UB: " << NumUniformBuffers
                    << "; UBD: " << NumUniformBuffersDynamic
-                   << "; SB: " << NumStorageBuffers,
+                   << "; SB: " << NumStorageBuffers
+                   << "; Sampled images: " << MaxImageSamplers
+                   << "; Storage images: " << MaxImageSamplers,
                mDescriptorPool);
 }
 

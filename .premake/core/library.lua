@@ -27,6 +27,10 @@ function setupLibraryDirectories()
 
             -- TODO: Get rid of this include directory
             "../vcpkg_installed/x64-linux/include/msdfgen",
+
+            -- Vulkan headers (provided by the environment,
+            -- e.g. nix flake or LunarG SDK)
+            "$(VULKAN_SDK)/include",
         }
     filter {}
 

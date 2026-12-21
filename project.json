@@ -9,6 +9,7 @@
           "type": "cmake",
           "options": {
             "common": {
+              "CMAKE_INSTALL_LIBDIR": "lib",
               "MSDF_ATLAS_MSDFGEN_EXTERNAL": "ON",
               "MSDF_ATLAS_BUILD_STANDALONE": "OFF",
               "MSDF_ATLAS_USE_VCPKG": "ON",

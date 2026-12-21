@@ -1,0 +1,10 @@
+# Shadow of the builtin x64-linux triplet.
+# Required with clang >= 21: ktx (astc-encoder) passes both
+# -ffp-model=precise and -ffp-contract=off, which newer clang
+# reports as an overriding-option error under -Werror.
+set(VCPKG_TARGET_ARCHITECTURE x64)
+set(VCPKG_CRT_LINKAGE dynamic)
+set(VCPKG_LIBRARY_LINKAGE static)
+
+set(VCPKG_C_FLAGS "-Wno-overriding-option")
+set(VCPKG_CXX_FLAGS "-Wno-overriding-option")

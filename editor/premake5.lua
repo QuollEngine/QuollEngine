@@ -56,8 +56,8 @@ project "QuollEditorApp"
         "glslc ../../editor/assets/shaders/generate-specular-map.comp -o %{cfg.buildtarget.directory}/assets/shaders/generate-specular-map.comp.spv",
         "{MKDIR} %{cfg.buildtarget.directory}/assets/icons",
         "{MKDIR} %{cfg.buildtarget.directory}/assets/fonts",
-        "{COPYDIR} ../../editor/assets/icons %{cfg.buildtarget.directory}/assets/icons",
-        "{COPYDIR} ../../editor/assets/fonts %{cfg.buildtarget.directory}/assets/fonts"
+        "{COPYDIR} ../../editor/assets/icons %{cfg.buildtarget.directory}/assets",
+        "{COPYDIR} ../../editor/assets/fonts %{cfg.buildtarget.directory}/assets"
     }
 
     copyEngineAssets()

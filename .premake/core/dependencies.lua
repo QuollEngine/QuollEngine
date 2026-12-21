@@ -70,7 +70,11 @@ function linkDependenciesWith(...)
     -- all libraries are linked
     filter { "system:linux" }
         links { "z" }
+        -- X11 backend of GLFW (static)
         links { "Xrandr", "Xi", "X11", "dl" }
+        -- Wayland backend of GLFW (static)
+        links { "wayland-client", "wayland-cursor", "wayland-egl",
+                "xkbcommon" }
 
     filter { "system:windows" }
        links { "dwmapi" }
