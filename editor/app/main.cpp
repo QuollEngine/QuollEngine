@@ -4,9 +4,22 @@
 #include "quoll/editor/windows/EditorWindow.h"
 #include "quoll/editor/windows/ProjectSelectorWindow.h"
 
+namespace {
+// Resolve the working directory to the location of the executable
+// so that assets are found regardless of the invocation directory
+void resolveWorkingDirectory() {
+#ifdef QUOLL_PLATFORM_LINUX
+  std::filesystem::current_path(
+      std::filesystem::canonical("/proc/self/exe").parent_path());
+#endif
+}
+} // namespace
+
 int main() {
   static constexpr u32 InitialWidth = 1024;
   static constexpr u32 InitialHeight = 768;
+
+  resolveWorkingDirectory();
 
   quoll::Engine::setEnginePath(std::filesystem::current_path() / "engine");
 
