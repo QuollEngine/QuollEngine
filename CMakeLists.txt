@@ -11,7 +11,7 @@ option(QUOLL_BUILD_RUNTIME "Build the runtime" ON)
 option(QUOLL_BUILD_TESTS "Build tests" ON)
 option(QUOLL_BUILD_VULKAN_RHI "Build the Vulkan RHI backend" ON)
 
-include(cmake/QuollCommon.cmake)
+include(build-support/cmake/QuollCommon.cmake)
 
 enable_testing()
 
@@ -24,8 +24,8 @@ endif()
 # ---------------------------------------------------------------------------
 # Dependencies (vcpkg manifest mode is driven by the vcpkg toolchain file)
 # ---------------------------------------------------------------------------
-include(cmake/QuollDependencies.cmake)
-include(cmake/QuollAssets.cmake)
+include(build-support/cmake/QuollDependencies.cmake)
+include(build-support/cmake/QuollAssets.cmake)
 
 # msdf-atlas-gen (previously fetched and built by project.py):
 # uses msdfgen from vcpkg
