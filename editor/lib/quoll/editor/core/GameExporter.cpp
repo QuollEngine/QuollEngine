@@ -30,7 +30,7 @@ void GameExporter::exportGame(const Project &project, const Path &destination) {
   Path runtimePath;
 
   for (auto entry :
-       std::filesystem::directory_iterator(std::filesystem::current_path())) {
+       std::filesystem::directory_iterator(Engine::getExecutablePath())) {
     if (entry.is_regular_file() &&
         entry.path().stem().string() == "QuollRuntime") {
       runtimePath = entry.path();

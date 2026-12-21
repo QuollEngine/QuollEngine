@@ -1,4 +1,5 @@
 #include "quoll/core/Base.h"
+#include "quoll/core/Engine.h"
 #include "quoll/asset/AssetCache.h"
 #include "quoll/renderer/RenderStorage.h"
 #include "quoll/renderer/TextureUtils.h"
@@ -17,8 +18,7 @@ HDRIImporter::HDRIImporter(AssetCache &assetCache, RenderStorage &renderStorage)
 
   auto *device = mRenderStorage.getDevice();
 
-  const auto shadersPath =
-      std::filesystem::current_path() / "assets" / "shaders";
+  const auto shadersPath = Engine::getExecutablePath() / "assets" / "shaders";
 
   {
     rhi::DescriptorLayoutBindingDescription binding0{};

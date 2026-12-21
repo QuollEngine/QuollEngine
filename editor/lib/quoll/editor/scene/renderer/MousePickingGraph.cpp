@@ -1,4 +1,5 @@
 #include "quoll/core/Base.h"
+#include "quoll/core/Engine.h"
 #include "quoll/renderer/MeshRenderUtils.h"
 #include "quoll/renderer/MeshVertexLayout.h"
 #include "quoll/renderer/RenderStorage.h"
@@ -24,18 +25,20 @@ MousePickingGraph::MousePickingGraph(
                                      .minUniformBufferOffsetAlignment)} {
   auto *device = mRenderStorage.getDevice();
 
+  const auto shadersPath = Engine::getExecutablePath() / "assets" / "shaders";
+
   mRenderStorage.createShader("mouse-picking.sprite.vertex",
-                              {"assets/shaders/mouse-picking-sprite.vert.spv"});
+                              {shadersPath / "mouse-picking-sprite.vert.spv"});
   mRenderStorage.createShader("mouse-picking.mesh.vertex",
-                              {"assets/shaders/mouse-picking-mesh.vert.spv"});
+                              {shadersPath / "mouse-picking-mesh.vert.spv"});
   mRenderStorage.createShader(
       "mouse-picking.skinned-mesh.vertex",
-      {"assets/shaders/mouse-picking-skinned-mesh.vert.spv"});
+      {shadersPath / "mouse-picking-skinned-mesh.vert.spv"});
   mRenderStorage.createShader("mouse-picking.text.vertex",
-                              {"assets/shaders/mouse-picking-text.vert.spv"});
+                              {shadersPath / "mouse-picking-text.vert.spv"});
   mRenderStorage.createShader(
       "mouse-picking.selector.fragment",
-      {"assets/shaders/mouse-picking-selector.frag.spv"});
+      {shadersPath / "mouse-picking-selector.frag.spv"});
 
   Entity nullEntity{0};
   mSelectedEntityBuffer = renderStorage.createBuffer(
