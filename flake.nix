@@ -118,7 +118,7 @@
             echo "  git clone https://github.com/microsoft/vcpkg vcpkg && ./vcpkg/bootstrap-vcpkg.sh -disableMetrics"
             echo "  quoll-configure   # configures with vcpkg toolchain (builds vcpkg deps)"
             echo "  quoll-build       # builds everything"
-            echo "  ./build/bin/Debug/QuollEditor"
+            echo "  ./build/bin/Debug/QuollEditorApp/QuollEditor"
           '';
         };
       });

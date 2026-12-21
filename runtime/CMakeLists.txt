@@ -6,6 +6,7 @@ file(GLOB_RECURSE QUOLL_RUNTIME_SOURCES
 
 add_executable(QuollRuntime ${QUOLL_RUNTIME_SOURCES})
 quoll_target_setup(QuollRuntime)
+  quoll_set_output_directory(QuollRuntime)
 
 target_include_directories(QuollRuntime PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src")
 

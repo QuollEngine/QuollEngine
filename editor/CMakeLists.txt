@@ -12,6 +12,7 @@ if(QUOLL_BUILD_EDITOR)
   add_executable(QuollEditorApp "${CMAKE_CURRENT_SOURCE_DIR}/app/main.cpp")
   quoll_target_setup(QuollEditorApp)
   set_target_properties(QuollEditorApp PROPERTIES OUTPUT_NAME QuollEditor)
+  quoll_set_output_directory(QuollEditorApp)
   target_include_directories(QuollEditorApp PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/lib")
 
   quoll_link_dependencies(QuollEditorApp QuollEditorLib QuollEngine
@@ -37,6 +38,7 @@ if(QUOLL_BUILD_TESTS)
 
   add_executable(QuollEditorTest ${QUOLL_EDITOR_TEST_SOURCES})
   quoll_target_setup(QuollEditorTest)
+  quoll_set_output_directory(QuollEditorTest)
 
   target_include_directories(QuollEditorTest PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}/tests"

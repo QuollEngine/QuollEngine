@@ -63,6 +63,13 @@ function(quoll_setup_target_flags TARGET)
 endfunction()
 
 # Binary output directory layout:
-# <build>/bin/<config>/ - all executables and their assets live here,
-# mirroring premake's workspace/<app>/bin/<config> layout
+# <build>/bin/<config>/<target>/ - each executable gets its own
+# directory (mirroring premake's workspace/<app>/bin/<config>), so
+# per-target assets and test scratch files never collide
+function(quoll_set_output_directory TARGET)
+  set_target_properties(${TARGET} PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY
+      "${CMAKE_BINARY_DIR}/bin/$<CONFIG>/${TARGET}")
+endfunction()
+
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin/$<CONFIG>")

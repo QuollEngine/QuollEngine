@@ -26,6 +26,7 @@ if(QUOLL_BUILD_TESTS)
 
   add_executable(QuollEngineTest ${QUOLL_ENGINE_TEST_SOURCES})
   quoll_target_setup(QuollEngineTest)
+  quoll_set_output_directory(QuollEngineTest)
 
   target_include_directories(QuollEngineTest PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}/tests"

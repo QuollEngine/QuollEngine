@@ -1,8 +1,8 @@
 param([string] [ValidateSet('lcov', 'html')] $Coverage)
 
 $TestExecutables = @(
-  "./build/bin/Test/QuollEngineTest"
-  "./build/bin/Test/QuollEditorTest"
+  "./build/bin/Test/QuollEngineTest/QuollEngineTest"
+  "./build/bin/Test/QuollEditorTest/QuollEditorTest"
 )
 
 Remove-Item -Force -Recurse coverage/ -ErrorAction SilentlyContinue
