@@ -13,5 +13,7 @@
       "baseline": "59ea102312180ae2972e0bb47cef2cfce407b407",
       "packages": ["physx"]
     }
-  ]
+  ],
+  "overlay-ports": ["./overlay-ports"],
+  "overlay-triplets": ["./custom-triplets"]
 }

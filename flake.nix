@@ -28,8 +28,6 @@
           buildDir="''${1:-build}"
           exec cmake -S "$PRJ_ROOT" -B "$buildDir" \
             -DCMAKE_TOOLCHAIN_FILE="$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" \
-            -DVCPKG_OVERLAY_PORTS="$PRJ_ROOT/overlay-ports" \
-            -DVCPKG_OVERLAY_TRIPLETS="$PRJ_ROOT/custom-triplets" \
             -DCMAKE_BUILD_TYPE="''${QUOLL_CONFIG:-Debug}"
         '';
 
@@ -99,11 +97,6 @@
 
             # vcpkg root (cloned repository inside the project)
             export VCPKG_ROOT="$PRJ_ROOT/vcpkg"
-
-            # Overlay triplet needed for clang >= 21 (see custom-triplets/x64-linux)
-            # and overlay ports patched for clang >= 21 (see overlay-ports)
-            export VCPKG_OVERLAY_TRIPLETS="$PRJ_ROOT/custom-triplets"
-            export VCPKG_OVERLAY_PORTS="$PRJ_ROOT/overlay-ports"
 
             # Allow runtime dlopen of libvulkan (volk), libdecor (GLFW/Wayland
             # decorations), and Wayland libraries

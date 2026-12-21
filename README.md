@@ -44,9 +44,7 @@ Or with plain CMake:
 
 ```sh
 cmake -S . -B build \
-  -DCMAKE_TOOLCHAIN_FILE=vcpkg/scripts/buildsystems/vcpkg.cmake \
-  -DVCPKG_OVERLAY_PORTS=overlay-ports \
-  -DVCPKG_OVERLAY_TRIPLETS=custom-triplets
+  -DCMAKE_TOOLCHAIN_FILE=vcpkg/scripts/buildsystems/vcpkg.cmake
 cmake --build build --parallel
 
 ctest --test-dir build -C Debug --output-on-failure   # run tests

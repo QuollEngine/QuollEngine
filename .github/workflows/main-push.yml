@@ -42,8 +42,6 @@ jobs:
         run: |
           cmake -S . -B build `
             -DCMAKE_TOOLCHAIN_FILE=./vcpkg/scripts/buildsystems/vcpkg.cmake `
-            -DVCPKG_OVERLAY_PORTS=./overlay-ports `
-            -DVCPKG_OVERLAY_TRIPLETS=./custom-triplets `
             -DVCPKG_INSTALLED_DIR=$env:GITHUB_WORKSPACE/vcpkg_installed
 
       - name: Build
