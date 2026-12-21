@@ -88,6 +88,16 @@ void EditorWindow::start(const Project &rawProject) {
     return;
   }
 
+  // Wait for the scene asset to finish loading before it is used:
+  // request() loads asynchronously and the scene data must be
+  // available when the workspace opens
+  const auto sceneLoadResult = assetManager.getCache().waitForIdle(sceneUuid);
+  if (!sceneLoadResult) {
+    Engine::getUserLogger().error()
+        << "Failed to load scene: " << sceneLoadResult.error().message();
+    return;
+  }
+
   Theme::apply();
   imguiRenderer.setClearColor(Theme::getClearColor());
   imguiRenderer.buildFonts();

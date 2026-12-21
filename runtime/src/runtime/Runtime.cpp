@@ -100,6 +100,16 @@ void Runtime::start() {
     return;
   }
 
+  // Wait for the scene asset to finish loading before it is used:
+  // request() loads asynchronously and the scene data must be
+  // available when the scene is loaded into the entity database
+  const auto sceneLoadResult = assetCache.waitForIdle(mConfig.startingScene);
+  if (!sceneLoadResult) {
+    Engine::getUserLogger().error()
+        << "Failed to load scene: " << sceneLoadResult.error().message();
+    return;
+  }
+
   SceneIO sceneIO(assetCache, scene);
   sceneIO.loadScene(sceneAsset);
 
