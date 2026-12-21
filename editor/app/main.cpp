@@ -1,6 +1,7 @@
 #include "quoll/core/Base.h"
 #include "quoll/core/Engine.h"
 #include "quoll/rhi-vulkan/VulkanRenderBackend.h"
+#include "quoll/editor/project/ProjectManager.h"
 #include "quoll/editor/windows/EditorWindow.h"
 #include "quoll/editor/windows/ProjectSelectorWindow.h"
 
@@ -32,7 +33,7 @@ quoll::Path getExecutableDirectory() {
 }
 } // namespace
 
-int main() {
+int main(int argc, char **argv) {
   static constexpr u32 InitialWidth = 1024;
   static constexpr u32 InitialHeight = 768;
 
@@ -47,9 +48,27 @@ int main() {
   quoll::rhi::VulkanRenderBackend backend(window);
   auto *device = backend.createDefaultDevice();
 
-  quoll::editor::ProjectSelectorWindow projectSelector(window, device);
+  quoll::editor::ProjectManager projectManager;
 
-  auto project = projectSelector.start();
+  std::optional<quoll::editor::Project> project;
+
+  if (argc > 1) {
+    // Open the project passed as the first argument
+    const quoll::Path projectFilePath =
+        std::filesystem::absolute(std::filesystem::path(argv[1]));
+
+    if (!projectManager.openProject(projectFilePath)) {
+      quoll::Engine::getUserLogger().error()
+          << "Failed to open project: " << projectFilePath;
+      device->destroyResources();
+      return 1;
+    }
+
+    project = projectManager.getProject();
+  } else {
+    quoll::editor::ProjectSelectorWindow projectSelector(window, device);
+    project = projectSelector.start();
+  }
 
   device->destroyResources();
   if (project.has_value()) {

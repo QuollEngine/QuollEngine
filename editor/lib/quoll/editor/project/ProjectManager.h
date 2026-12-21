@@ -10,6 +10,14 @@ public:
 
   bool openProjectInPath();
 
+  /**
+   * @brief Open project from a project file path
+   *
+   * @param projectFilePath Path to the .quoll project file
+   * @return Whether the project was opened successfully
+   */
+  bool openProject(const Path &projectFilePath);
+
   inline Project getProject() const { return mProject; }
 
 private:

@@ -27,7 +27,7 @@ public:
 public:
   qui::LayoutInput input;
 
-  glm::vec2 desiredSize;
+  glm::vec2 desiredSize{0.0f};
 
   u32 value = 0;
   u32 rendered = 0;

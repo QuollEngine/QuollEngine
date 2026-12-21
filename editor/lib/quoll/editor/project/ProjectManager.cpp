@@ -87,6 +87,10 @@ bool ProjectManager::openProjectInPath() {
     return false;
   }
 
+  return openProject(projectFilePath);
+}
+
+bool ProjectManager::openProject(const Path &projectFilePath) {
   auto directory = std::filesystem::path(projectFilePath).parent_path();
 
   YAML::Node projectObj;
