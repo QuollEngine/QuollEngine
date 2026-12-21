@@ -1,7 +1,0 @@
-include ".premake/core.lua"
-include ".premake/workspace.lua"
-include "platform/"
-include "rhi/"
-include "engine/"
-include "runtime/"
-include "editor/"

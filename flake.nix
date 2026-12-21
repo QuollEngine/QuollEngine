@@ -11,26 +11,8 @@
       let
         pkgs = import nixpkgs { inherit system; };
 
-        # Pinned to the exact version used in CI (.github/actions/setup-premake)
-        premake = pkgs.stdenvNoCC.mkDerivation {
-          pname = "premake5";
-          version = "5.0.0-beta2";
-          src = pkgs.fetchurl {
-            url =
-              "https://github.com/premake/premake-core/releases/download/v5.0.0-beta2/premake-5.0.0-beta2-linux.tar.gz";
-            sha256 =
-              "4186b8fd66b55df935280f55663c6e46fd568799d89b7ff6a3cfb20d58ff6224";
-          };
-          sourceRoot = ".";
-          installPhase = ''
-            runHook preInstall
-            install -Dm755 premake5 $out/bin/premake5
-            runHook postInstall
-          '';
-        };
-
-        # Vulkan SDK layout (include/ + lib/) expected by premake scripts
-        # and CMake's FindVulkan, built from individual nixpkgs components.
+        # Vulkan SDK layout (include/ + lib/) expected by the build,
+        # assembled from individual nixpkgs components.
         vulkanSdk = pkgs.symlinkJoin {
           name = "vulkan-sdk";
           paths = [
@@ -39,23 +21,33 @@
             pkgs.vulkan-validation-layers
           ];
         };
-        # Convenience wrapper so `quoll-make config=debug` works from
-        # anywhere in the repo (premake generates Makefiles into workspace/)
-        quoll-make = pkgs.writeShellScriptBin "quoll-make" ''
-          exec make -C "$PRJ_ROOT/workspace" "$@"
+
+        # Convenience wrappers so the whole project can be built
+        # with cmake alone (vcpkg manifest mode is driven by CMake)
+        quoll-configure = pkgs.writeShellScriptBin "quoll-configure" ''
+          buildDir="''${1:-build}"
+          exec cmake -S "$PRJ_ROOT" -B "$buildDir" \
+            -DCMAKE_TOOLCHAIN_FILE="$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" \
+            -DVCPKG_OVERLAY_PORTS="$PRJ_ROOT/overlay-ports" \
+            -DVCPKG_OVERLAY_TRIPLETS="$PRJ_ROOT/custom-triplets" \
+            -DCMAKE_BUILD_TYPE="''${QUOLL_CONFIG:-Debug}"
+        '';
+
+        quoll-build = pkgs.writeShellScriptBin "quoll-build" ''
+          buildDir="''${1:-build}"
+          exec cmake --build "$buildDir" --parallel "$(nproc)"
         '';
       in {
         devShells.default = pkgs.mkShell {
           # fortify conflicts with unoptimized debug builds (-W#warnings)
           hardeningDisable = [ "fortify" ];
-          packages = with pkgs; [
-            quoll-make
 
-            # Build tools (same versions of premake/cmake as CI)
-            premake
+          packages = with pkgs; [
+            # Build tools
+            quoll-configure
+            quoll-build
             gcc
             clang
-            gnumake
             cmake
             ninja
             pkg-config
@@ -102,15 +94,17 @@
           VULKAN_SDK = "${vulkanSdk}";
           VK_LAYER_PATH = "${pkgs.vulkan-validation-layers}/share/vulkan/explicit_layer.d";
 
-          # Overlay triplet needed for clang >= 21 (see custom-triplets/x64-linux)
-          # and overlay ktx port patched for clang >= 21 (see overlay-ports/ktx).
-          # Resolved at runtime relative to the repo so the store path is not GC'd.
           shellHook = ''
             export PRJ_ROOT="$PWD"
-            export VCPKG_OVERLAY_TRIPLETS="$PWD/custom-triplets"
-            export VCPKG_OVERLAY_PORTS="$PWD/overlay-ports"
-            # msdf-atlas-gen vendor build requires VCPKG_ROOT (project.json)
-            export VCPKG_ROOT="$PWD/vcpkg"
+
+            # vcpkg root (cloned repository inside the project)
+            export VCPKG_ROOT="$PRJ_ROOT/vcpkg"
+
+            # Overlay triplet needed for clang >= 21 (see custom-triplets/x64-linux)
+            # and overlay ports patched for clang >= 21 (see overlay-ports)
+            export VCPKG_OVERLAY_TRIPLETS="$PRJ_ROOT/custom-triplets"
+            export VCPKG_OVERLAY_PORTS="$PRJ_ROOT/overlay-ports"
+
             # Allow runtime dlopen of libvulkan (volk), libdecor (GLFW/Wayland
             # decorations), and Wayland libraries
             export LD_LIBRARY_PATH="${
@@ -126,12 +120,12 @@
             echo "Quoll Engine dev environment"
             echo "  VULKAN_SDK: $VULKAN_SDK"
             echo "  glslc:      $(command -v glslc)"
-            echo "  premake5:   $(premake5 --version 2>/dev/null || echo premake)"
             echo ""
             echo "Getting started:"
-            echo "  ./vcpkg/vcpkg install --triplet x64-linux   (if not done yet)"
-            echo "  python3 project.py            # builds msdf-atlas-gen vendor dep"
-            echo "  premake5 gmake2 && quoll-make config=debug -j\$(nproc)"
+            echo "  git clone https://github.com/microsoft/vcpkg vcpkg && ./vcpkg/bootstrap-vcpkg.sh -disableMetrics"
+            echo "  quoll-configure   # configures with vcpkg toolchain (builds vcpkg deps)"
+            echo "  quoll-build       # builds everything"
+            echo "  ./build/bin/Debug/QuollEditor"
           '';
         };
       });

@@ -31,9 +31,6 @@ jobs:
       - name: Setup Vulkan SDK
         uses: ./.github/actions/setup-vulkan
 
-      - name: Install premake
-        uses: ./.github/actions/setup-premake
-
       - name: Install project dependencies
         uses: ./.github/actions/install-dependencies
         with:
@@ -41,14 +38,21 @@ jobs:
           mono: ${{ matrix.mono }}
           token: ${{ secrets.PACKAGES_DEPLOY_TOKEN }}
 
+      - name: Configure (CMake + vcpkg)
+        run: |
+          cmake -S . -B build `
+            -DCMAKE_TOOLCHAIN_FILE=./vcpkg/scripts/buildsystems/vcpkg.cmake `
+            -DVCPKG_OVERLAY_PORTS=./overlay-ports `
+            -DVCPKG_OVERLAY_TRIPLETS=./custom-triplets `
+            -DVCPKG_INSTALLED_DIR=$env:GITHUB_WORKSPACE/vcpkg_installed
+
       - name: Build
         run: |
-          premake5 vs2022
-          msbuild .\workspace\QuollEngine.sln /p:configuration=Release /t:QuollEditor
+          cmake --build build --config Release --target QuollEditorApp
 
       - name: Prepare archive
         run: |
-          Compress-Archive -Path .\workspace\editor\bin\Release\* -DestinationPath QuollEngine.zip
+          Compress-Archive -Path .\build\bin\Release\* -DestinationPath QuollEngine.zip
 
       - uses: ncipollo/release-action@v1
         with:

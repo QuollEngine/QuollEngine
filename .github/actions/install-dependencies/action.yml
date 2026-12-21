@@ -63,7 +63,4 @@ runs:
         } else {
          ./vcpkg/vcpkg install --triplet ${{ inputs.triplet }}
         }
-    - name: Install other dependencies (deprecated)
-      shell: pwsh
-      run: |
-        python3 project.py
+    - name: Install packages

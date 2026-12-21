@@ -25,21 +25,36 @@ The easiest way to set up a development environment is with
 nix develop
 ```
 
-The shell provides the compiler, premake, CMake, Python, the Vulkan SDK
+The shell provides the compiler, CMake, Python, the Vulkan SDK
 (headers, loader, validation layers, `glslc`), and all X11/Wayland
-libraries. Then build as usual:
+libraries. The whole project is built with CMake, which drives
+[vcpkg](https://vcpkg.io) in manifest mode automatically:
 
 ```sh
-git clone https://github.com/microsoft/vcpkg
+git clone https://github.com/microsoft/vcpkg vcpkg
 ./vcpkg/bootstrap-vcpkg.sh -disableMetrics
-./vcpkg/vcpkg install --triplet x64-linux
-python3 project.py
 
-premake5 gmake2
-make config=debug -j$(nproc)
+quoll-configure   # configures the build (installs vcpkg dependencies)
+quoll-build       # builds everything
+
+./build/bin/Debug/QuollEditor
 ```
 
-The resulting binaries run on both Wayland and X11 sessions.
+Or with plain CMake:
+
+```sh
+cmake -S . -B build \
+  -DCMAKE_TOOLCHAIN_FILE=vcpkg/scripts/buildsystems/vcpkg.cmake \
+  -DVCPKG_OVERLAY_PORTS=overlay-ports \
+  -DVCPKG_OVERLAY_TRIPLETS=custom-triplets
+cmake --build build --parallel
+
+ctest --test-dir build -C Debug --output-on-failure   # run tests
+```
+
+Configurations: `Debug`, `Release`, `Profile` (with Tracy profiler), and
+`Test` (with coverage instrumentation on clang). The resulting binaries
+run on both Wayland and X11 sessions.
 
 ## License
 

@@ -18,3 +18,5 @@ doxy.warn
 # Coverage
 coverage/
 vcpkg/
+build/
+build-release/
